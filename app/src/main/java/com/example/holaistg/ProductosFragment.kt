@@ -23,6 +23,7 @@ class ProductosFragment : Fragment(R.layout.fragment_productos) {
         for (nombre in Datos.productos) {
             val boton = Button(requireContext()).apply {
                 text = nombre
+                isAllCaps = false
                 setOnClickListener {
                     findNavController().navigate(
                         R.id.action_productos_to_detalle,
