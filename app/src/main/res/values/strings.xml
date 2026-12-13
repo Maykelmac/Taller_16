@@ -30,4 +30,6 @@
     <string name="clientes">Clientes</string>
     <string name="proveedores">Proveedores</string>
     <string name="productos">Productos</string>
+    <!-- Tarea 16 -->
+    <string name="detalle">Detalle del producto</string>
 </resources>

@@ -17,12 +17,12 @@
             android:textSize="20sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/tvLista"
+        <!-- Un botón por producto: se agregan desde ProductosFragment -->
+        <LinearLayout
+            android:id="@+id/contenedorProductos"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:lineSpacingExtra="8dp"
-            android:textSize="16sp" />
+            android:orientation="vertical" />
     </LinearLayout>
 </ScrollView>

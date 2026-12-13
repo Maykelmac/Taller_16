@@ -22,6 +22,24 @@
         android:id="@+id/productosFragment"
         android:name="com.example.holaistg.ProductosFragment"
         android:label="@string/productos"
-        tools:layout="@layout/fragment_productos" />
+        tools:layout="@layout/fragment_productos">
+
+        <!-- Acción: de Productos al Detalle -->
+        <action
+            android:id="@+id/action_productos_to_detalle"
+            app:destination="@id/detalleFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detalleFragment"
+        android:name="com.example.holaistg.DetalleFragment"
+        android:label="@string/detalle"
+        tools:layout="@layout/fragment_detalle">
+
+        <!-- Argumento que recibe el detalle: el nombre del producto tocado -->
+        <argument
+            android:name="producto"
+            app:argType="string" />
+    </fragment>
 
 </navigation>
