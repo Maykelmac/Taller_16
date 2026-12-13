@@ -55,11 +55,14 @@
             android:text="@string/productos" />
     </LinearLayout>
 
-    <!-- Contenedor DINÁMICO: aquí se reemplazan los Fragments -->
+    <!-- NavHost: muestra el destino actual del gráfico nav_graph.xml -->
     <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/contenedor"
+        android:id="@+id/nav_host_fragment"
+        android:name="androidx.navigation.fragment.NavHostFragment"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        app:defaultNavHost="true"
+        app:navGraph="@navigation/nav_graph"
         app:layout_constraintTop_toBottomOf="@id/botones"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"

@@ -6,7 +6,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.NavHostFragment
 
 class MenuActivity : AppCompatActivity() {
 
@@ -20,28 +20,16 @@ class MenuActivity : AppCompatActivity() {
             insets
         }
 
-        // El encabezado es estático (activity_menu.xml): aquí no hay código para él.
+        // El NavHostFragment del layout carga nav_graph.xml y muestra el startDestination
+        // (Clientes). Ya no hace falta if (savedInstanceState == null) ni la función mostrar.
+        val navHost = supportFragmentManager
+            .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+        val navController = navHost.navController
 
-        // Solo la primera vez: al girar, el FragmentManager ya restaura el Fragment
-        // que estaba visible y no hay que volver a agregarlo (evita duplicados).
-        if (savedInstanceState == null) {
-            mostrar(ClientesFragment(), pila = false)
-        }
-
-        findViewById<Button>(R.id.btnClientes).setOnClickListener { mostrar(ClientesFragment()) }
-        findViewById<Button>(R.id.btnProveedores).setOnClickListener { mostrar(ProveedoresFragment()) }
-        findViewById<Button>(R.id.btnProductos).setOnClickListener { mostrar(ProductosFragment()) }
-    }
-
-    // Reemplaza el contenido dinámico. Con pila = true la transacción se guarda
-    // en la pila de retroceso y el botón Atrás vuelve al Fragment anterior.
-    private fun mostrar(f: Fragment, pila: Boolean = true) {
-        val transaccion = supportFragmentManager.beginTransaction()
-            .setReorderingAllowed(true)
-            .replace(R.id.contenedor, f)
-        if (pila) {
-            transaccion.addToBackStack(null)
-        }
-        transaccion.commit()
+        // Paso intermedio: los botones navegan por id de destino (en la Parte B
+        // se reemplazan por la barra inferior).
+        findViewById<Button>(R.id.btnClientes).setOnClickListener { navController.navigate(R.id.clientesFragment) }
+        findViewById<Button>(R.id.btnProveedores).setOnClickListener { navController.navigate(R.id.proveedoresFragment) }
+        findViewById<Button>(R.id.btnProductos).setOnClickListener { navController.navigate(R.id.productosFragment) }
     }
 }
