@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Holaistg</string>
+    <string name="titulo_pendientes">Mis pendientes</string>
+    <string name="pista_pendiente">Escribe un pendiente</string>
+    <string name="agregar">Agregar</string>
+    <string name="sin_pendientes">Sin pendientes. ¡Buen trabajo!</string>
+    <string name="error_pendiente_vacio">Escribe algo antes de agregar</string>
+    <string name="elegiste">Elegiste: %1$s</string>
+    <string name="nuevo_cliente">Nuevo cliente</string>
+    <string name="pista_nombre_cliente">Nombre o razón social</string>
+    <string name="pista_telefono">Teléfono</string>
+    <string name="ciudad">Ciudad</string>
+    <string name="cliente_activo">Cliente activo</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="guardar">Guardar</string>
+    <string name="mis_contactos">Mis contactos</string>
+    <string name="como_llegar">Cómo llegar al ISTG</string>
+    <string name="compartir_con">Compartir contacto con…</string>
+    <string name="sin_app">No hay una app instalada que pueda abrir esto</string>
+    <string-array name="ciudades">
+        <item>Guayaquil</item>
+        <item>Durán</item>
+        <item>Samborondón</item>
+        <item>Daule</item>
+        <item>Milagro</item>
+    </string-array>
+    <!-- Taller 15 -->
+    <string name="nombre_negocio">Ferretería ISTG</string>
+    <string name="lema_negocio">Clientes, proveedores y productos</string>
+    <string name="clientes">Clientes</string>
+    <string name="proveedores">Proveedores</string>
+    <string name="productos">Productos</string>
+</resources>
